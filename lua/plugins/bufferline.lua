@@ -7,4 +7,10 @@ vim.pack.add({
   -- dependencies
   "https://github.com/nvim-tree/nvim-web-devicons",
 })
-require('bufferline').setup {}
+
+local bufferline = require('bufferline')
+bufferline.setup {
+	options = {
+		style_preset = bufferline.style_preset.no_italic 
+	}
+}

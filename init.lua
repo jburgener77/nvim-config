@@ -45,3 +45,6 @@ local function gh(repo) return 'https://github.com/' .. repo end
 require 'plugins.colortheme'
 require 'plugins.neotree'
 require 'plugins.bufferline'
+require 'plugins.lualine'
+require 'plugins.treesitter'
+require 'plugins.telescope'
