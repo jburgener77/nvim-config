@@ -1,6 +1,9 @@
 require 'core.options'
 require 'core.keymaps'
 
+-- Enable faster startup by caching compiled Lua modules
+vim.loader.enable()
+
 -- Vim Package Manager
 local function run_build(name, cmd, cwd)
   local result = vim.system(cmd, { cwd = cwd }):wait()
@@ -39,30 +42,6 @@ vim.api.nvim_create_autocmd('PackChanged', {
 
 local function gh(repo) return 'https://github.com/' .. repo end
 
--- Neo-tree
-vim.pack.add({
-  {
-    src = 'https://github.com/nvim-neo-tree/neo-tree.nvim',
-    version = vim.version.range('3')
-  },
-  -- dependencies
-  "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/MunifTanjim/nui.nvim",
-  -- optional, but recommended
-  "https://github.com/nvim-tree/nvim-web-devicons",
-})
-
--- Colorscheme
-vim.pack.add({
-  "https://github.com/sainnhe/sonokai",
-})
-
-vim.o.termguicolors = true
-vim.g.sonokai_style = "maia"
-
-vim.pack.add({
-  "https://github.com/sainnhe/everforest",
-})
-vim.g.everforest_background = "hard"
-
-vim.cmd.colorscheme("sonokai")    
+require 'plugins.colortheme'
+require 'plugins.neotree'
+require 'plugins.bufferline'
