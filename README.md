@@ -16,7 +16,7 @@ Back up any existing config, then clone:
 
 ```sh
 mv ~/.config/nvim ~/.config/nvim.bak   # if you have one
-git clone https://github.com/jburgener77/nvim-config ~/.config/nvim
+git clone https://github.com/jmburgener/nvim-config ~/.config/nvim
 nvim
 ```
 
