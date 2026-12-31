@@ -24,9 +24,9 @@
 
 ---@type (string | vim.pack.Spec)[]
 local telescope_plugins = {
-  'https://nvim-lua/plenary.nvim',
-  'https://nvim-telescope/telescope.nvim',
-  'https://nvim-telescope/telescope-ui-select.nvim',
+  'https://github.com/nvim-lua/plenary.nvim',
+  'https://github.com/nvim-telescope/telescope.nvim',
+  'https://github.com/nvim-telescope/telescope-ui-select.nvim',
 }
 if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, 'https://github.com/nvim-telescope/telescope-fzf-native.nvim') end
 
