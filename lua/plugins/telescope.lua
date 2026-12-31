@@ -28,7 +28,7 @@ local telescope_plugins = {
   'https://nvim-telescope/telescope.nvim',
   'https://nvim-telescope/telescope-ui-select.nvim',
 }
-if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, 'https://nvim-telescope/telescope-fzf-native.nvim') end
+if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, 'https://github.com/nvim-telescope/telescope-fzf-native.nvim') end
 
 -- NOTE: You can install multiple plugins at once
 vim.pack.add(telescope_plugins)
@@ -46,17 +46,17 @@ require('telescope').setup ({
     },
   },
   pickers = {
-    file_files = {
+    find_files = {
       file_ignore_patterns = { 'node_modules', '.git', '.venv' },
         hidden = true,
       },
+    live_grep = {
+      file_ignore_patterns = { 'node_modules', '.git', '.venv' },
+      additional_args = function(_)
+        return { '--hidden' }
+      end,
+    },
   },
-  live_grep = {
-        file_ignore_patterns = { 'node_modules', '.git', '.venv' },
-        additional_args = function(_)
-            return { '--hidden' }
-        end,
-    }
   extensions = {
     ['ui-select'] = { require('telescope.themes').get_dropdown() },
   },
